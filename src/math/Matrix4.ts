@@ -82,6 +82,28 @@ export default class Matrix4 {
     return this
   }
 
+  isIdentity() {
+    return this.element[0] === 1
+      && this.element[1] === 0
+      && this.element[2] === 0
+      && this.element[3] === 0
+
+      && this.element[4] === 0
+      && this.element[5] === 1
+      && this.element[6] === 0
+      && this.element[7] === 0
+
+      && this.element[8] === 0
+      && this.element[9] === 0
+      && this.element[10] === 1
+      && this.element[11] === 0
+
+      && this.element[12] === 0
+      && this.element[13] === 0
+      && this.element[14] === 0
+      && this.element[15] === 1
+  }
+
   /**
    * 设置矩阵值
    * @param matrix 
