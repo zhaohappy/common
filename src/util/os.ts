@@ -73,6 +73,21 @@ function parseUA(ua: string): OS {
 }
 
 const os = parseUA((typeof navigator === 'object' && navigator.userAgent || '').toLowerCase())
+
+// iPadOS 13+ 的 Safari 默认请求桌面网站，UA 和 Mac Safari 一样是 Mac OS X 10_15_7
+// Mac 没有触摸屏，maxTouchPoints 为 0，以此区分 iPad
+// iPadOS Safari 的 Version 与系统版本一致，拿它作为 iOS 版本号；没有 Version 的仍按 mac 处理
+if (os.name === 'mac'
+  && typeof navigator === 'object'
+  && navigator.maxTouchPoints > 1
+) {
+  const match = /version\/([\d_.]+)/.exec(navigator.userAgent.toLowerCase())
+  if (match) {
+    os.name = 'ipad'
+    os.version = match[1].replace(/_/g, '.')
+  }
+}
+
 if (os.name) {
   os[os.name] = true
   if (iosMap[os.name]) {
